@@ -15,7 +15,7 @@ const get = async (key, name) => { const r = await fetch(name, { cache: name.sta
 addEventListener('hashchange', () => location.reload());
 try {
   const key = await open().catch(() => { throw new Error('This link is not complete. Ask whoever sent it for the whole link.'); }), l = JSON.parse(new TextDecoder().decode(await get(key, `newest?${Date.now()}`).catch((e) => { throw e.name === 'OperationError' ? new Error('This link is not right. Ask whoever sent it for the whole link.') : e; })));
-  say(`From ${new Date(l.build).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })}, ${mb(l.zip.size)}.`); $('get').disabled = false;
+  say(`${l.version ? `Snow ${l.version}, from` : 'From'} ${new Date(l.build).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })}, ${mb(l.zip.size)}.`); $('get').disabled = false;
   $('get').onclick = async () => { $('get').disabled = true; $('bar').hidden = false; try { const got = []; let n = 0; for (const p of l.zip.parts) { const b = await get(key, p); got.push(new Blob([b])); n += b.byteLength; $('bar').value = n / l.zip.size; say(`${mb(n)} of ${mb(l.zip.size)}`); } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(got, { type: 'application/zip' })); a.download = 'Snow.zip'; a.click(); say('Snow.zip is in your downloads.'); } catch (e) { say(e.message || 'The download broke off. Try again.'); } $('get').disabled = false; };
 } catch (e) { say(e.message); }
 </script></body></html>
